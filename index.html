@@ -3,84 +3,49 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>HYY FPV</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>HYY FPV V2</title>
 <style>
 *{box-sizing:border-box}
-body{
- margin:0;background:#090b10;color:white;
- font-family:Arial,sans-serif;
- height:100dvh;overflow:hidden;
- display:flex;align-items:center;justify-content:center;
-}
+body{margin:0;background:#080a0f;color:white;font-family:Arial;overflow:hidden;height:100dvh;touch-action:none}
 .remote{
- width:96vw;height:92dvh;max-width:1100px;
- background:linear-gradient(145deg,#30343b,#11151b);
- border:3px solid #454b55;border-radius:35px;
- box-shadow:0 20px 55px #000, inset 0 2px 5px #777;
- display:grid;grid-template-columns:1fr 2fr 1fr;
- align-items:center;padding:18px;gap:14px;
+ width:100vw;height:100dvh;padding:15px 22px;
+ display:grid;grid-template-columns:1fr 2.1fr 1fr;gap:22px;
+ align-items:center;
+ background:radial-gradient(ellipse at center,#343b46,#171b22 75%);
+ border:5px solid #454d59;border-radius:32px;
+ box-shadow:inset 0 2px 5px #9ca3af,0 10px 35px #000;
 }
-.side{height:100%;display:flex;flex-direction:column;
- align-items:center;justify-content:space-around}
-.stick-area{
- width:min(24vw,190px);height:min(24vw,190px);
- max-height:190px;max-width:190px;
- border-radius:50%;background:radial-gradient(#252a32,#080a0e);
- border:5px solid #555d68;
- box-shadow:inset 0 5px 15px #000,0 4px 8px #000;
+.side{height:100%;display:flex;align-items:center;justify-content:space-around;flex-direction:column}
+.brand{font-weight:900;letter-spacing:5px;color:#c5a2ff}
+.label{font-size:10px;letter-spacing:2px;color:#aeb8c7;text-align:center}
+.stickArea{
+ width:min(23vw,180px);aspect-ratio:1;border-radius:50%;
+ background:radial-gradient(circle,#333b47,#090c12 72%);
+ border:6px solid #596371;box-shadow:inset 0 7px 17px #000,0 5px 12px #000;
  position:relative;touch-action:none;
 }
 .stick{
- width:38%;height:38%;position:absolute;
- left:31%;top:31%;border-radius:50%;
- background:linear-gradient(145deg,#aeb4bd,#303640);
- border:4px solid #171b21;
- box-shadow:0 5px 9px #000;
- touch-action:none;
+ position:absolute;width:38%;height:38%;left:31%;top:31%;
+ border-radius:50%;border:5px solid #171b22;
+ background:linear-gradient(145deg,#c0c7d1,#555e6b);
+ box-shadow:0 5px 10px #000;touch-action:none;
 }
-.stick:after{
- content:"";position:absolute;inset:22%;
- border-radius:50%;background:#161b22;
- border:2px solid #89909a;
-}
-.label{font-size:11px;color:#aeb7c4;letter-spacing:2px}
-.screen-frame{
- background:#05070a;padding:9px;border-radius:19px;
- border:3px solid #5d6570;
- box-shadow:0 5px 15px #000;
-}
-.screen{
- height:min(48vw,360px);min-height:190px;
- position:relative;overflow:hidden;
- background:#172b35;border-radius:10px;
-}
-#view{width:100%;height:100%;display:block}
-.hud{
- position:absolute;inset:9px;pointer-events:none;
- display:flex;justify-content:space-between;
- font-size:10px;text-shadow:0 2px 4px black;
-}
-.hud-bottom{position:absolute;bottom:8px;left:0;right:0;
- text-align:center;font-size:10px;color:#fff}
-.crosshair{
- position:absolute;left:50%;top:50%;
- transform:translate(-50%,-50%);
- width:22px;height:22px;border:1px solid #ffffff88;
- border-radius:50%;
-}
-.crosshair:after{content:"+";position:absolute;left:6px;top:1px}
-.brand{font-weight:bold;letter-spacing:4px;color:#c4a4ff}
-button{
- background:#252b34;color:#ddd;border:1px solid #555d68;
- padding:9px 13px;border-radius:8px;font-size:10px;
-}
-.status{font-size:10px;color:#8fa1b3}
+.stick:after{content:"";position:absolute;inset:25%;border-radius:50%;background:#151a22;border:2px solid #9ba4b0}
+.screenFrame{padding:8px;background:#05070b;border:3px solid #596371;border-radius:19px;box-shadow:0 6px 18px #000}
+.screen{height:min(65vh,430px);min-height:190px;position:relative;overflow:hidden;border-radius:10px;background:#6ca4c4}
+#flight{width:100%;height:100%;display:block}
+.hud{position:absolute;inset:10px;pointer-events:none;display:flex;justify-content:space-between;font-size:10px;text-shadow:0 2px 4px black}
+.hudBottom{position:absolute;bottom:8px;left:10px;right:10px;display:flex;justify-content:space-between;font-size:10px;text-shadow:0 2px 4px black;pointer-events:none}
+.cross{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:20px;height:20px;border:1px solid #ffffffaa;border-radius:50%;pointer-events:none}
+button{background:linear-gradient(#424b58,#1c222b);color:#fff;border:1px solid #657080;border-radius:8px;padding:10px 13px;font-size:10px}
+button:active{background:#7654a9}
+.status{font-size:10px;color:#aab5c4;text-align:center}
+.centerInfo{display:flex;justify-content:space-between;padding:9px 4px;font-size:10px}
 @media(orientation:portrait){
- .remote{transform:rotate(90deg);width:94dvh;height:94vw;
- flex:none;max-width:none;padding:10px;gap:7px}
- .stick-area{width:min(21vw,160px);height:min(21vw,160px)}
- .screen{height:35vw}
+ .remote{position:absolute;left:50%;top:50%;width:100dvh;height:100vw;transform:translate(-50%,-50%) rotate(90deg);padding:9px 14px;gap:10px;border-radius:22px}
+ .stickArea{width:min(22vw,145px)}
+ .screen{height:65vh;min-height:150px}
 }
 </style>
 </head>
@@ -89,153 +54,142 @@ button{
  <div class="side">
   <div class="brand">HYY</div>
   <div class="label">THROTTLE / YAW</div>
-  <div class="stick-area" id="leftArea">
-   <div class="stick" id="leftStick"></div>
-  </div>
-  <div class="status">LEFT CONTROL</div>
-  <button onclick="resetFlight()">RESET FLIGHT</button>
+  <div class="stickArea" id="leftArea"><div class="stick" id="leftStick"></div></div>
+  <div class="status">LEFT CONTROL · MODE 2</div>
+  <button onclick="resetDrone()">RESET FLIGHT</button>
  </div>
-
  <div>
-  <div class="screen-frame">
+  <div class="screenFrame">
    <div class="screen">
-    <canvas id="view"></canvas>
-    <div class="hud">
-     <span>HYY FPV<br>CAM 01</span>
-     <span id="speed">SPEED 0</span>
-    </div>
-    <div class="crosshair"></div>
-    <div class="hud-bottom">● LIVE SIMULATION</div>
+    <canvas id="flight"></canvas>
+    <div class="hud"><span>HYY FPV<br>CAM 01</span><span id="speed">0 KM/H</span></div>
+    <div class="cross"></div>
+    <div class="hudBottom"><span id="alt">ALT 10 M</span><span id="flightStatus">● READY</span><span id="battery">BAT 100%</span></div>
    </div>
   </div>
-  <div style="display:flex;justify-content:space-between;margin-top:12px">
-   <span class="brand">HYY FPV</span>
-   <span class="status" id="battery">BATTERY 100%</span>
-  </div>
+  <div class="centerInfo"><span class="brand">HYY FPV V2</span><span class="status">3D FLIGHT SIMULATOR</span></div>
  </div>
-
  <div class="side">
-  <div class="label">PITCH / ROLL</div>
-  <div class="stick-area" id="rightArea">
-   <div class="stick" id="rightStick"></div>
-  </div>
-  <div class="status">RIGHT CONTROL</div>
-  <button onclick="toggleView()">CAM VIEW</button>
   <div class="brand">FPV</div>
+  <div class="label">PITCH / ROLL</div>
+  <div class="stickArea" id="rightArea"><div class="stick" id="rightStick"></div></div>
+  <div class="status">RIGHT CONTROL · MODE 2</div>
+  <button onclick="toggleFullscreen()">FULL SCREEN</button>
+  <button onclick="resetDrone()">HOME / RESET</button>
  </div>
 </div>
-
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/0.160.0/three.min.js"></script>
 <script>
-const canvas=document.getElementById("view");
-const ctx=canvas.getContext("2d");
-let pitch=0,roll=0,yaw=0,throttle=0;
-let cameraMode=0,flightTime=0;
+const canvas=document.getElementById("flight");
+let scene,camera,renderer,drone;
+let left={x:0,y:0},right={x:0,y:0};
+let throttle=.35,yaw=0,pitch=0,roll=0,speed=0,battery=100;
+let velocity=new THREE.Vector3(0,0,-3),last=performance.now();
 
-function setupStick(areaId,stickId,callback){
- const area=document.getElementById(areaId);
- const stick=document.getElementById(stickId);
+function makeStick(areaId,stickId,isLeft){
+ const area=document.getElementById(areaId),stick=document.getElementById(stickId);
  let active=false;
  function move(e){
   if(!active)return;
   const r=area.getBoundingClientRect();
-  let x=(e.clientX-r.left-r.width/2)/(r.width*.32);
-  let y=(e.clientY-r.top-r.height/2)/(r.height*.32);
-  x=Math.max(-1,Math.min(1,x));
-  y=Math.max(-1,Math.min(1,y));
-  stick.style.left=(31+x*25)+"%";
-  stick.style.top=(31+y*25)+"%";
-  callback(x,y);
+  let x=THREE.MathUtils.clamp((e.clientX-r.left-r.width/2)/(r.width*.32),-1,1);
+  let y=THREE.MathUtils.clamp((e.clientY-r.top-r.height/2)/(r.height*.32),-1,1);
+  stick.style.left=(31+x*25)+"%";stick.style.top=(31+y*25)+"%";
+  if(isLeft){left.x=x;left.y=y;throttle=THREE.MathUtils.clamp((1-y)/2,0,1)}
+  else{right.x=x;right.y=y}
  }
- area.addEventListener("pointerdown",e=>{
-  active=true;area.setPointerCapture(e.pointerId);move(e);
- });
+ area.addEventListener("pointerdown",e=>{active=true;area.setPointerCapture(e.pointerId);move(e)});
  area.addEventListener("pointermove",move);
  function end(){
-  active=false;stick.style.left="31%";stick.style.top="31%";
-  callback(0,0);
+  active=false;
+  if(isLeft){left.x=0;stick.style.left="31%"}
+  else{right.x=0;right.y=0;stick.style.left="31%";stick.style.top="31%"}
  }
- area.addEventListener("pointerup",end);
- area.addEventListener("pointercancel",end);
+ area.addEventListener("pointerup",end);area.addEventListener("pointercancel",end);
 }
-setupStick("leftArea","leftStick",(x,y)=>{
- yaw=x;throttle=Math.max(0,Math.min(1,(1-y)/2));
-});
-setupStick("rightArea","rightStick",(x,y)=>{
- roll=x;pitch=y;
-});
+makeStick("leftArea","leftStick",true);
+makeStick("rightArea","rightStick",false);
 
-function resetFlight(){
- pitch=roll=yaw=throttle=0;
- flightTime=0;
+function addTree(x,z,size=1){
+ const trunk=new THREE.Mesh(new THREE.CylinderGeometry(.12*size,.18*size,1.2*size,6),new THREE.MeshStandardMaterial({color:0x60432c}));
+ trunk.position.set(x,.6*size,z);scene.add(trunk);
+ const crown=new THREE.Mesh(new THREE.ConeGeometry(.8*size,2.3*size,7),new THREE.MeshStandardMaterial({color:0x245b35}));
+ crown.position.set(x,2*size,z);scene.add(crown);
 }
-function toggleView(){cameraMode=(cameraMode+1)%2;}
-
-function draw(){
- const w=canvas.width=canvas.clientWidth*devicePixelRatio;
- const h=canvas.height=canvas.clientHeight*devicePixelRatio;
- ctx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0);
- const W=canvas.clientWidth,H=canvas.clientHeight;
- flightTime+=.016;
-
- let horizon=H*.48+pitch*H*.22;
- let sky=ctx.createLinearGradient(0,0,0,H);
- sky.addColorStop(0,"#65a8d2");
- sky.addColorStop(1,"#d5e5e9");
- ctx.fillStyle=sky;ctx.fillRect(0,0,W,H);
- ctx.fillStyle="#526e46";
- ctx.beginPath();
- ctx.moveTo(0,horizon);
- ctx.lineTo(W,horizon);
- ctx.lineTo(W,H);ctx.lineTo(0,H);ctx.fill();
-
- ctx.save();
- ctx.translate(W/2,horizon);
- ctx.rotate(-roll*.28);
- ctx.translate(-W/2,-horizon);
-
- // Distant hills
- ctx.fillStyle="#637d65";
- ctx.beginPath();ctx.moveTo(0,horizon);
- for(let x=0;x<=W;x+=10){
-  let yy=horizon-25-Math.sin(x*.025+yaw*2)*22;
-  ctx.lineTo(x,yy);
+function addBuilding(x,z,w,h,d){
+ const b=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),new THREE.MeshStandardMaterial({color:0x9b9c91}));
+ b.position.set(x,h/2,z);scene.add(b);
+ for(let y=1;y<h;y+=1.5)for(let xx=-w/2+.4;xx<w/2;xx+=1){
+  const win=new THREE.Mesh(new THREE.BoxGeometry(.35,.4,.03),new THREE.MeshStandardMaterial({color:0x7cb7ce}));
+  win.position.set(x+xx,y,z-d/2-.02);scene.add(win);
  }
- ctx.lineTo(W,H);ctx.lineTo(0,H);ctx.fill();
-
- // Ground perspective lines
- ctx.strokeStyle="#a5b18a";ctx.lineWidth=1;
- let offset=(flightTime*throttle*80)%35;
- for(let i=0;i<12;i++){
-  let y=horizon+10+i* i*3+offset;
-  if(y<H){
-   ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(W,y);ctx.stroke();
-  }
- }
- for(let i=-6;i<=6;i++){
-  ctx.beginPath();ctx.moveTo(W/2+i*8,horizon);
-  ctx.lineTo(W/2+i*W*.13-yaw*40,H);ctx.stroke();
- }
-
- // Simple trees
- for(let i=0;i<18;i++){
-  let x=(i*83+flightTime*throttle*65-yaw*100)%(W+40);
-  let y=horizon+35+(i%5)*22;
-  let size=8+(i%4)*4;
-  ctx.fillStyle="#284c35";
-  ctx.beginPath();ctx.moveTo(x,y-size*2);
-  ctx.lineTo(x-size,y);ctx.lineTo(x+size,y);ctx.fill();
- }
- ctx.restore();
-
- // Flight display
- ctx.fillStyle="white";ctx.font="11px Arial";
- ctx.fillText("ALT "+Math.round(20+throttle*80)+" m",10,H-12);
- document.getElementById("speed").textContent=
- "SPEED "+Math.round(throttle*65+Math.abs(pitch)*10);
- requestAnimationFrame(draw);
 }
-draw();
+function init(){
+ if(!window.THREE){document.getElementById("flightStatus").textContent="3D LIBRARY ERROR";return}
+ scene=new THREE.Scene();scene.background=new THREE.Color(0x83b9d7);scene.fog=new THREE.Fog(0x83b9d7,45,180);
+ camera=new THREE.PerspectiveCamera(85,1,.1,500);
+ renderer=new THREE.WebGLRenderer({canvas,antialias:true});
+ renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.outputColorSpace=THREE.SRGBColorSpace;
+ scene.add(new THREE.HemisphereLight(0xcceaff,0x536044,2));
+ const sun=new THREE.DirectionalLight(0xfff1d1,2.5);sun.position.set(-30,60,25);scene.add(sun);
+ const ground=new THREE.Mesh(new THREE.PlaneGeometry(500,500),new THREE.MeshStandardMaterial({color:0x66834c}));
+ ground.rotation.x=-Math.PI/2;scene.add(ground);
+ const river=new THREE.Mesh(new THREE.PlaneGeometry(16,500),new THREE.MeshStandardMaterial({color:0x397f9e,roughness:.25}));
+ river.rotation.x=-Math.PI/2;river.position.set(0,.025,-100);scene.add(river);
+ for(let i=0;i<14;i++){
+  const hill=new THREE.Mesh(new THREE.ConeGeometry(15+i%4*3,20+i%5*4,8),new THREE.MeshStandardMaterial({color:0x607b54}));
+  hill.position.set((i%2?1:-1)*(35+(i%4)*14),8,-65-i*17);scene.add(hill);
+ }
+ for(let i=0;i<160;i++){
+  let x=(Math.random()-.5)*150,z=-Math.random()*180-5;
+  if(Math.abs(x)<12)continue;addTree(x,z,.6+Math.random()*.8);
+ }
+ for(let i=0;i<12;i++)addBuilding((i%2?1:-1)*(20+Math.random()*30),-20-Math.random()*100,5+Math.random()*5,4+Math.random()*9,5+Math.random()*5);
+ drone=new THREE.Group();
+ drone.add(new THREE.Mesh(new THREE.BoxGeometry(.35,.12,.5),new THREE.MeshStandardMaterial({color:0x242a33})));
+ scene.add(drone);resetDrone();resize();window.addEventListener("resize",resize);animate();
+}
+function resize(){
+ if(!renderer)return;
+ const r=canvas.getBoundingClientRect();
+ renderer.setSize(Math.max(1,r.width),Math.max(1,r.height),false);
+ camera.aspect=r.width/r.height;camera.updateProjectionMatrix();
+}
+function resetDrone(){
+ if(!drone)return;
+ drone.position.set(0,10,0);yaw=pitch=roll=speed=0;velocity.set(0,0,-3);
+ throttle=.35;left.y=.3;
+ document.getElementById("leftStick").style.top="38.5%";
+ document.getElementById("leftStick").style.left="31%";
+ document.getElementById("flightStatus").textContent="● READY";
+}
+function animate(now=performance.now()){
+ requestAnimationFrame(animate);if(!renderer||!drone)return;
+ const dt=Math.min((now-last)/1000,.04);last=now;
+ yaw-=left.x*1.35*dt;
+ pitch+=(-right.y*.65-pitch)*Math.min(1,dt*3);
+ roll+=(-right.x*.7-roll)*Math.min(1,dt*3);
+ const forward=new THREE.Vector3(-Math.sin(yaw),0,-Math.cos(yaw));
+ const targetSpeed=throttle*27+Math.max(0,-right.y)*12;
+ speed+=(targetSpeed-speed)*dt*.65;
+ velocity.x+=(forward.x*speed-velocity.x)*dt*.8;
+ velocity.z+=(forward.z*speed-velocity.z)*dt*.8;
+ drone.position.x+=velocity.x*dt;drone.position.z+=velocity.z*dt;
+ drone.position.y+=(5+throttle*32-drone.position.y)*dt*.9;
+ drone.rotation.set(pitch,yaw,roll);
+ camera.position.copy(drone.position);camera.position.y+=.12;
+ camera.rotation.order="YXZ";camera.rotation.set(pitch,yaw,roll);
+ renderer.render(scene,camera);
+ document.getElementById("speed").textContent=Math.round(speed*3.6)+" KM/H";
+ document.getElementById("alt").textContent="ALT "+Math.round(drone.position.y)+" M";
+ document.getElementById("battery").textContent="BAT "+Math.round(battery)+"%";
+ document.getElementById("flightStatus").textContent="● FLYING";
+}
+function toggleFullscreen(){
+ if(!document.fullscreenElement)document.documentElement.requestFullscreen?.();
+ else document.exitFullscreen?.();
+}
+init();
 </script>
 </body>
 </html>
-
